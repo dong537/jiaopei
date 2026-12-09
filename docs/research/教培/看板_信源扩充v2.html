@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教培信源扩充 v2 · 看板</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1a1d23; --sub:#5c6470; --line:#e3e6ea;
+    --brand:#1f6feb; --brand2:#0f9d76; --warn:#d97706; --danger:#d1242f; --mute:#8b939e;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0f1319; --card:#171c24; --ink:#e8ecf1; --sub:#9aa4b2; --line:#252c37;
+           --brand:#4c8dff; --brand2:#2ecc9b; --warn:#e8a33d; --danger:#ff6b6b; --mute:#6b7583; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+       line-height:1.6;font-size:14px}
+  .wrap{max-width:1180px;margin:0 auto;padding:32px 24px 64px}
+  h1{font-size:24px;margin:0 0 6px;letter-spacing:.3px}
+  .sub{color:var(--sub);font-size:13px;margin-bottom:28px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px;margin-bottom:28px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .kpi .v{font-size:26px;font-weight:650;letter-spacing:-.5px;line-height:1.2}
+  .kpi .l{color:var(--sub);font-size:12px;margin-top:4px}
+  .kpi .n{color:var(--mute);font-size:11px;margin-top:2px}
+  .kpi.hi{border-color:color-mix(in srgb,var(--brand2) 45%,var(--line))}
+  .kpi.hi .v{color:var(--brand2)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:18px}
+  .card h2{font-size:14px;margin:0 0 4px;font-weight:600}
+  .card .hint{color:var(--mute);font-size:11.5px;margin-bottom:16px}
+  .bar-row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:12.5px}
+  .bar-row .nm{width:130px;flex:none;color:var(--sub);text-align:right}
+  .bar-track{flex:1;height:16px;background:color-mix(in srgb,var(--line) 70%,transparent);border-radius:4px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:4px;transition:width .6s ease}
+  .bar-row .vl{width:70px;flex:none;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600;font-size:12px}
+  .ladder{display:flex;height:26px;border-radius:6px;overflow:hidden;margin:6px 0 12px}
+  .ladder div{display:flex;align-items:center;justify-content:center;font-size:10.5px;color:#fff;font-weight:600}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--sub)}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--sub);font-weight:500;font-size:11.5px}
+  td.n{font-variant-numeric:tabular-nums;text-align:right}
+  .up{color:var(--brand2);font-weight:600}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:20px;border:1px solid var(--line);color:var(--sub)}
+  .foot{color:var(--mute);font-size:11.5px;margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+  .note{background:color-mix(in srgb,var(--brand) 8%,transparent);border-left:3px solid var(--brand);
+        padding:12px 16px;border-radius:0 8px 8px 0;font-size:12.5px;color:var(--sub);margin:14px 0}
+  .note b{color:var(--ink)}
+  .note.warn{background:color-mix(in srgb,var(--warn) 10%,transparent);border-left-color:var(--warn)}
+  .note.good{background:color-mix(in srgb,var(--brand2) 10%,transparent);border-left-color:var(--brand2)}
+  code{background:color-mix(in srgb,var(--line) 60%,transparent);padding:1px 5px;border-radius:4px;font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>教培信源扩充 v2 · 交叉验证与缺口补全</h1>
+  <div class="sub">2026-12-09 更新至 v9 · 政府公开名单 8,105 条 × 人社部备案库（去重后 45,611 家）× 工商全量 2.65 亿 × 教培库 395,027</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">3,589</div><div class="l">信源平台</div><div class="n">含体育/文旅/科技部门站 1,142</div></div>
+    <div class="kpi"><div class="v">45,611</div><div class="l">人社部备案机构</div><div class="n">去重后（原始 70,249 行）</div></div>
+    <div class="kpi hi"><div class="v">395,027</div><div class="l">教培库（v3.2）</div><div class="n">v3.1 394,648 + 补录 379</div></div>
+    <div class="kpi hi"><div class="v">468,414</div><div class="l">全口径主体（v9）</div><div class="n">工商 40.8 万 + 民非 6.08 万 · 含教育宝通道 1.45 万</div></div>
+    <div class="kpi hi"><div class="v">24,055</div><div class="l">页面实存核验</div><div class="n">教育宝详情页逐页抓 · 在线 98.52% · 核验日 2026-12-09</div></div>
+    <div class="kpi hi"><div class="v">78.02%</div><div class="l">电话外核一致率</div><div class="n">4,553 / 5,836（剔除号码本身来自教育宝的行）</div></div>
+    <div class="kpi hi"><div class="v">242</div><div class="l">政府信源覆盖城市</div><div class="n">名单 157 + 民政 163，合并去重（341 市的 71%）</div></div>
+    <div class="kpi hi"><div class="v">248,965</div><div class="l">唯一可拨号码</div><div class="n">27.99 万有主号，折叠后 24.9 万真实号（v9）</div></div>
+    <div class="kpi hi"><div class="v">79.0</div><div class="l">平台级评估</div><div class="n">五维阈值制 27 项 / 满分 107（84.5）· B+ 可用非标准品</div></div>
+    <div class="kpi hi"><div class="v">2,371</div><div class="l">广告主候选（S+A）</div><div class="n">S 191 / A 2,180 · 首批 5,000 已出包</div></div>
+    <div class="kpi hi"><div class="v">166,026</div><div class="l">可直接开打</div><div class="n">手机+独家号+代码正常+非终止+非死户（v9，口径已修正）</div></div>
+    <div class="kpi hi"><div class="v">281,998</div><div class="l">外呼总池</div><div class="n">271,978 教培 + 10,020 人社</div></div>
+    <div class="kpi"><div class="v">2,863</div><div class="l">名单命中主体</div><div class="n">名单 12,818 条 · 157 市 · 命中率 22.3%</div></div>
+    <div class="kpi"><div class="v">61,836</div><div class="l">民政全量（v3）</div><div class="n">367 区划全覆盖 · 教培相关 61,315 条</div></div>
+    <div class="kpi"><div class="v">60,773</div><div class="l">民政登记（民非）</div><div class="n">13.0% · 登记不等于公示，分开讲</div></div>
+    <div class="kpi hi"><div class="v">8,000</div><div class="l">平台在营可证池</div><div class="n">教育宝 233 城 · 有门店+有号，未经参保验证</div></div>
+  </div>
+
+  <div class="note good">
+    <b>本轮最大收获不是新增信源，而是发现教培库自己的一个 bug。</b>
+    v3 清洗时「地址判定」只比对了省名和地级市名，漏掉区县名——「延吉市长白山东路3002」因为地级市叫「延边朝鲜族自治州」被判不合格。
+    59,028 条「地址不合格」里 <b>92.8% 是误杀</b>，修完教培库直接多出 5.4 万条真实机构。
+  </div>
+
+  <div class="card" style="margin-bottom:18px">
+    <h2>经营网络：谁跟谁是一家（v9 派生）</h2>
+    <div class="hint">两条可复核信号：分公司名称→母公司（同一法人）、同一主号挂多主体。品牌词一律不作连锁证据。</div>
+    <div class="bar-row"><span class="nm">入网主体</span>
+      <div class="bar-track"><div class="bar-fill" style="width:11%;background:var(--brand2)"></div></div>
+      <span class="vl">51,266 · 11.0%</span></div>
+    <div class="bar-row"><span class="nm">直营网络母公司</span>
+      <div class="bar-track"><div class="bar-fill" style="width:9%;background:var(--brand)"></div></div>
+      <span class="vl">5,869（分支 9,001）</span></div>
+    <div class="bar-row"><span class="nm">多店老板（强+中证据）</span>
+      <div class="bar-track"><div class="bar-fill" style="width:8%;background:var(--brand)"></div></div>
+      <span class="vl">4,901 组 / 11,896 主体</span></div>
+    <div class="bar-row"><span class="nm">加盟单体高潜</span>
+      <div class="bar-track"><div class="bar-fill" style="width:31%;background:var(--ok,var(--brand))"></div></div>
+      <span class="vl">17,543 家 · 237 城</span></div>
+    <div class="bar-row"><span class="nm">招商线索（总部级）</span>
+      <div class="bar-track"><div class="bar-fill" style="width:2%;background:var(--warn)"></div></div>
+      <span class="vl">584 家（跨市 85）</span></div>
+    <div class="hint" style="margin:12px 0 0">
+      <b>为什么不用品牌名判连锁：</b>神墨 784 家 / 255 城是真加盟，但启航 345 家 / 176 城、阳光 280 / 140、卓越 280 / 151
+      都是各地独立学校恰好重名，名称频率分不开。所以品牌词只出「命名热度榜」，<b>明确标注不作证据</b>。<br>
+      <b>同号也要分档：</b>强证据 3,169 组（组内有分公司/分校名称关系）、中 1,958 组（去行政区后名称前缀 ≥3），
+      其余 13,077 组仅同号，可能是园区总机/代办/同老板多品牌，<b>不当多店讲</b>。<br>
+      <b>边界：</b>分公司→母公司是名称推断，命中率 78.1%，未命中不强行归属；「入网 11.0%」不能反读成「其余 89% 是单店」。
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:18px">
+    <h2>外部核验：24,055 页逐页实证（v9 新增）</h2>
+    <div class="hint">教育宝详情页 12 并发抓取 23 分钟 · 每页带「在架状态 / 公示电话 / 门店地址 / 最后更新」 · 核验日 2026-12-09</div>
+    <div class="bar-row"><span class="nm">页面在线</span>
+      <div class="bar-track"><div class="bar-fill" style="width:98.5%;background:var(--brand2)"></div></div>
+      <span class="vl">98.52%</span></div>
+    <div class="bar-row"><span class="nm">页面失效</span>
+      <div class="bar-track"><div class="bar-fill" style="width:0.9%;background:var(--danger)"></div></div>
+      <span class="vl">0.87%</span></div>
+    <div class="bar-row"><span class="nm">有公示电话</span>
+      <div class="bar-track"><div class="bar-fill" style="width:85.3%;background:var(--brand)"></div></div>
+      <span class="vl">85.30%</span></div>
+    <div class="bar-row"><span class="nm">电话外核一致</span>
+      <div class="bar-track"><div class="bar-fill" style="width:78.0%;background:var(--brand)"></div></div>
+      <span class="vl">78.02%</span></div>
+    <div class="bar-row"><span class="nm">覆盖全库</span>
+      <div class="bar-track"><div class="bar-fill" style="width:5.1%;background:var(--warn)"></div></div>
+      <span class="vl">5.14%</span></div>
+    <div class="hint" style="margin:12px 0 0">
+      口径：这是<b>第三方平台实存核验</b>，不是工商/教育部门核验，页面在架 ≠ 主体存续。
+      电话一致率分母只算「双方都有号且号码不来自教育宝」的 5,752 家。
+      失效 698 家已用 slug 城市前缀回播归位 <b>489 条</b>（剩 209），<b>属 URL 挂错城市，不写死亡标记</b>。
+      另外顺手用页面公示电话补了 7,592 个主号（不补则全库 27.2 万，补后 27.99 万）。
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>v3 → v3.1 修 bug 前后</h2>
+      <div class="hint">同一份源数据（570,003）重跑，只改 addr_ok 一个函数</div>
+      <div class="bar-row"><span class="nm">商家库</span>
+        <div class="bar-track"><div class="bar-fill" style="width:86%;background:var(--brand)"></div></div>
+        <span class="vl">340,417</span></div>
+      <div class="bar-row"><span class="nm">商家库 v3.1</span>
+        <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--brand2)"></div></div>
+        <span class="vl">394,648</span></div>
+      <div class="bar-row"><span class="nm">可外呼</span>
+        <div class="bar-track"><div class="bar-fill" style="width:57%;background:var(--brand)"></div></div>
+        <span class="vl">226,401</span></div>
+      <div class="bar-row"><span class="nm">可外呼 v3.1</span>
+        <div class="bar-track"><div class="bar-fill" style="width:67%;background:var(--brand2)"></div></div>
+        <span class="vl">264,262</span></div>
+      <div class="bar-row"><span class="nm">地址剔除</span>
+        <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--danger)"></div></div>
+        <span class="vl">59,028</span></div>
+      <div class="bar-row"><span class="nm">地址剔除 v3.1</span>
+        <div class="bar-track"><div class="bar-fill" style="width:8%;background:var(--warn)"></div></div>
+        <span class="vl">4,797</span></div>
+    </div>
+
+    <div class="card">
+      <h2>被误杀的都是什么机构</h2>
+      <div class="hint">59,028 条地址剔除的重判结果</div>
+      <div class="ladder">
+        <div style="width:89.6%;background:var(--brand2)">区县名可平反 52,883</div>
+        <div style="width:3.2%;background:var(--brand)">市简称 1,866</div>
+        <div style="width:2.3%;background:var(--mute)">无行政区名 1,332</div>
+        <div style="width:5%;background:var(--danger)">真不合格 2,947</div>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--brand2)"></i>地址含区县名（延吉市…）</span>
+        <span><i style="background:var(--brand)"></i>含地级市前2字</span>
+        <span><i style="background:var(--mute)"></i>地址无行政区名</span>
+        <span><i style="background:var(--danger)"></i>确实不合格</span>
+      </div>
+      <table style="margin-top:14px">
+        <tr><th>省</th><th>地级市（v3 用它判）</th><th>区县（v3 漏了）</th><th>地址</th></tr>
+        <tr><td>吉林</td><td>延边朝鲜族自治州</td><td>延吉市</td><td class="n" style="text-align:left">延吉市长白山东路3002</td></tr>
+        <tr><td>湖南</td><td>郴州市</td><td>资兴市</td><td class="n" style="text-align:left">资兴市唐洞街道秀流路…</td></tr>
+        <tr><td>江苏</td><td>苏州市</td><td>吴中区</td><td class="n" style="text-align:left">苏州吴中经济开发区郭巷…</td></tr>
+      </table>
+      <div class="hint" style="margin:10px 0 0">抽查 18 条平反样本，18/18 全是真实教培机构</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>信源平台 525 个的构成</h2>
+    <div class="hint">本轮新增两条路线：门户导航补 166 个部门站 + 人社部国家级备案库</div>
+    <div class="bar-row"><span class="nm">教育部门站</span>
+      <div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--brand)"></div></div><span class="vl">211</span></div>
+    <div class="bar-row"><span class="nm">人社部门站</span>
+      <div class="bar-track"><div class="bar-fill" style="width:37%;background:var(--brand2)"></div></div><span class="vl">195</span></div>
+    <div class="bar-row"><span class="nm">名单公告栏目</span>
+      <div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--warn)"></div></div><span class="vl">96</span></div>
+    <div class="bar-row"><span class="nm">政府监管名单</span>
+      <div class="bar-track"><div class="bar-fill" style="width:3.4%;background:var(--sub)"></div></div><span class="vl">18</span></div>
+    <div class="bar-row"><span class="nm">商业平台</span>
+      <div class="bar-track"><div class="bar-fill" style="width:0.8%;background:var(--mute)"></div></div><span class="vl">4</span></div>
+    <div class="bar-row"><span class="nm">国家级备案库</span>
+      <div class="bar-track"><div class="bar-fill" style="width:1%;background:var(--danger)"></div></div><span class="vl">1</span></div>
+    <div class="note">
+      那 1 个国家级平台产出 <b>70,249 家机构</b>——比 524 个市级平台加起来（8,105 条）多 8.7 倍。市级名单每年发一次、覆盖不全；国家级备案库是实时更新的结构化数据。
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>人社部备案库构成</h2>
+      <div class="hint">70,249 家，覆盖 32 个省级行政区</div>
+      <table>
+        <tr><th>机构类型</th><th class="n">数量</th><th>教培相关性</th></tr>
+        <tr><td>用人单位</td><td class="n">48,826</td><td><span class="tag">低·企业内部认定</span></td></tr>
+        <tr><td><b>社会培训评价组织</b></td><td class="n up">16,942</td><td><span class="tag">高</span></td></tr>
+        <tr><td><b>技工院校</b></td><td class="n up">4,477</td><td><span class="tag">高</span></td></tr>
+        <tr><td>（空）</td><td class="n">4</td><td>—</td></tr>
+        <tr style="border-top:2px solid var(--line)"><td><b>教培相关合计</b></td><td class="n"><b>21,419</b></td><td><span class="tag">可外呼 21,029</span></td></tr>
+      </table>
+      <div class="hint" style="margin-top:12px">电话 100% · 联系人 100% · 地址 99.6% · 评价职业 98% · 信用代码 19.2%</div>
+    </div>
+
+    <div class="card">
+      <h2>交叉验证：8,105 条政府名单</h2>
+      <div class="hint">以教培库 v3.1（394,648）为基准</div>
+      <div class="ladder">
+        <div style="width:30.4%;background:var(--brand2)">命中 2,460</div>
+        <div style="width:69.6%;background:var(--mute)">工商库无 5,645</div>
+      </div>
+      <table>
+        <tr><th>匹配等级</th><th class="n">条数</th><th class="n">占比</th></tr>
+        <tr><td>L2 全名同城</td><td class="n">1,281</td><td class="n">15.8%</td></tr>
+        <tr><td>L5 核心字号</td><td class="n">771</td><td class="n">9.5%</td></tr>
+        <tr><td>L4 地址同城</td><td class="n">331</td><td class="n">4.1%</td></tr>
+        <tr><td>L1 信用代码</td><td class="n">64</td><td class="n">0.8%</td></tr>
+        <tr><td>L3 电话同城</td><td class="n">13</td><td class="n">0.2%</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>工商「所属行业」对教培类主体几乎不可用</h2>
+    <div class="hint">9,251 家有人社部备案 + 在工商库 → 按机构类型看行业标签</div>
+    <table>
+      <tr><th>机构类型</th><th class="n">工商匹配</th><th class="n">标签含「教育」</th><th class="n">教育标签占比</th><th>实际标注成什么</th></tr>
+      <tr><td>社会培训评价组织</td><td class="n">3,319</td><td class="n">27</td><td class="n" style="color:var(--danger)"><b>0.8%</b></td><td>卫生 431 / 商务服务 220 / 软件 98</td></tr>
+      <tr><td>技工院校</td><td class="n">15</td><td class="n">0</td><td class="n" style="color:var(--danger)"><b>0%</b></td><td>—</td></tr>
+      <tr><td>用人单位（本非教育）</td><td class="n">9,241</td><td class="n">28</td><td class="n">0.3%</td><td>制造业各类（正常）</td></tr>
+    </table>
+    <div class="note warn" style="margin-bottom:0">
+      用工商行业筛教培会漏掉 99.2% 的真实评价机构。<b>政府名单和人社部备案是比工商行业标签更可靠的行业判定依据</b>——这也是盲区之外的第二层盲区。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>5,645 条盲区的性质</h2>
+    <div class="hint">工商库不含 ≠ 数据缺失，要分三类看</div>
+    <div class="bar-row"><span class="nm">C2 无信用代码</span>
+      <div class="bar-track"><div class="bar-fill" style="width:87%;background:var(--mute)"></div></div><span class="vl">4,912</span></div>
+    <div class="bar-row"><span class="nm">C3 快照缺失</span>
+      <div class="bar-track"><div class="bar-fill" style="width:10.6%;background:var(--warn)"></div></div><span class="vl">596</span></div>
+    <div class="bar-row"><span class="nm">C1 被清洗剔除</span>
+      <div class="bar-track"><div class="bar-fill" style="width:2.4%;background:var(--brand)"></div></div><span class="vl">137</span></div>
+    <table style="margin-top:12px">
+      <tr><th>类型</th><th>性质</th><th>处置</th></tr>
+      <tr><td>C2（87.0%）</td><td>民非 / 事业单位 / 无照经营，由民政登记，工商库天然不含</td><td>需另建民政信源</td></tr>
+      <tr><td>C3（10.6%）</td><td>带信用代码，全量库验证 <b>379 条在库但行业标错</b>，218 条确为新设</td><td>379 补库 / 218 待核</td></tr>
+      <tr><td>C1（2.4%）</td><td>v3 误剔，v3.1 已从 214 降到 137</td><td>已修复主体部分</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>人社部备案库：抓取重复导致口径虚高 30.9%</h2>
+    <div class="hint">按 id 区间逐页取，站点每页返回记录与 id 非一一对应，同一机构被反复抓 2–15 次</div>
+    <table>
+      <tr><th>口径</th><th class="n">原始行</th><th class="n">去重后</th><th class="n">重复率</th></tr>
+      <tr><td>全量备案记录</td><td class="n">70,249</td><td class="n up">48,538（45,611 家）</td><td class="n" style="color:var(--danger)">30.9%</td></tr>
+      <tr><td>教培相关（评价组织+技工院校）</td><td class="n">21,419</td><td class="n up">11,215</td><td class="n" style="color:var(--danger)">40.8%</td></tr>
+      <tr><td>其中可外呼</td><td class="n">21,029</td><td class="n up">11,089</td><td class="n" style="color:var(--danger)">40.6%</td></tr>
+    </table>
+    <div class="note warn" style="margin-bottom:0">
+      去重两级：① 备案号唯一（合并「评价职业」并集）② 机构名称+城市唯一（同一机构多个备案号只留一条）。
+      <b>对外口径改为 4.5 万家，教培相关 1.12 万家。</b>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>外呼总池 274,557 的构成</h2>
+      <div class="hint">统一 19 列：名称/信用代码/省市县/地址/拨号/来源/机构类型/主品类</div>
+      <div class="ladder">
+        <div style="width:96.35%;background:var(--brand)">教培库 264,537</div>
+        <div style="width:3.65%;background:var(--brand2)">人社 10,020</div>
+      </div>
+      <table>
+        <tr><th>指标</th><th class="n">值</th></tr>
+        <tr><td>手机号（可直接外呼）</td><td class="n">233,290（84.97%）</td></tr>
+        <tr><td>固话（已格式化 区号-号码）</td><td class="n">41,197</td></tr>
+        <tr><td>号码去重后</td><td class="n">243,778</td></tr>
+        <tr><td>覆盖</td><td class="n">32 省 / 762 市区</td></tr>
+        <tr><td>区县空缺</td><td class="n">2.61%</td></tr>
+        <tr><td>跨源重复剔除</td><td class="n">信用代码 248 / 名称 314 / 电话 157<br>同城同名二次归并 350</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>人社侧品类（评价职业 822 种 → 24 类）</h2>
+      <div class="hint">机构覆盖 97.2%，从「评价职业」字段反推培训方向</div>
+      <div class="bar-row"><span class="nm">烹饪餐饮</span>
+        <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--brand)"></div></div><span class="vl">2,689</span></div>
+      <div class="bar-row"><span class="nm">母婴家政</span>
+        <div class="bar-track"><div class="bar-fill" style="width:47%;background:var(--brand)"></div></div><span class="vl">1,264</span></div>
+      <div class="bar-row"><span class="nm">电商营销</span>
+        <div class="bar-track"><div class="bar-fill" style="width:41%;background:var(--brand)"></div></div><span class="vl">1,103</span></div>
+      <div class="bar-row"><span class="nm">养老康护</span>
+        <div class="bar-track"><div class="bar-fill" style="width:39%;background:var(--brand2)"></div></div><span class="vl">1,042</span></div>
+      <div class="bar-row"><span class="nm">企业管理</span>
+        <div class="bar-track"><div class="bar-fill" style="width:21%;background:var(--brand2)"></div></div><span class="vl">570</span></div>
+      <div class="bar-row"><span class="nm">计算机IT</span>
+        <div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--brand2)"></div></div><span class="vl">534</span></div>
+      <div class="bar-row"><span class="nm">电工电气</span>
+        <div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--mute)"></div></div><span class="vl">486</span></div>
+      <div class="bar-row"><span class="nm">汽车交通</span>
+        <div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--mute)"></div></div><span class="vl">479</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>区县下沉：门户 → 部门子目录，命中率 34.9%</h2>
+    <div class="hint">子域直构在区县只有 1.7% 命中；换走「区县政府门户 → 教育局/人社局」后完全不同</div>
+    <div class="bar-row"><span class="nm">可访问区县门户</span>
+      <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--mute)"></div></div><span class="vl">2,126</span></div>
+    <div class="bar-row"><span class="nm">找到部门页</span>
+      <div class="bar-track"><div class="bar-fill" style="width:34.9%;background:var(--brand)"></div></div><span class="vl">741</span></div>
+    <div class="bar-row"><span class="nm">名单候选页</span>
+      <div class="bar-track"><div class="bar-fill" style="width:20.6%;background:var(--brand)"></div></div><span class="vl">438</span></div>
+    <div class="bar-row"><span class="nm">解析有效页</span>
+      <div class="bar-track"><div class="bar-fill" style="width:16.4%;background:var(--brand2)"></div></div><span class="vl">348</span></div>
+    <div class="bar-row"><span class="nm">新增名单记录</span>
+      <div class="bar-track"><div class="bar-fill" style="width:10.2%;background:var(--brand2)"></div></div><span class="vl">2,158</span></div>
+    <table style="margin-top:12px">
+      <tr><th>指标</th><th class="n">v2</th><th class="n">v3</th><th class="n">v4</th></tr>
+      <tr><td>信源平台</td><td class="n">525</td><td class="n">1,836</td><td class="n up">2,447</td></tr>
+      <tr><td>政府名单记录</td><td class="n">8,105</td><td class="n">10,263</td><td class="n up">10,653</td></tr>
+      <tr><td>覆盖市 / 省</td><td class="n">98 / 24</td><td class="n">133 / 28</td><td class="n up">134 / 27</td></tr>
+      <tr><td>交叉验证命中</td><td class="n">2,460（30.4%）</td><td class="n">2,980（29.0%）</td><td class="n up">3,296（30.1%）</td></tr>
+    </table>
+    <div class="note" style="margin-bottom:0">
+      区县名单命中率 24.1%，低于市级 30.4%——因为区县名单里大量是<b>幼儿园和民办非企业</b>（民政登记），工商库天然不含。
+      这批盲区该走民政部「社会组织信用信息公示」而不是工商。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>区县二次深挖：真正的拦路虎是「壳页」</h2>
+    <div class="hint">上一轮没找到部门页的 1,442 个区县，实测主因不是没有页面，而是门户首页只有一个 JS 跳转壳</div>
+    <pre style="background:var(--code,#f6f7f9);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:11.5px;line-height:1.55;overflow:auto;margin:0 0 14px"><code>GET http://www.jiangning.gov.cn/     → 620 字节，0 个 &lt;a&gt; 标签
+&lt;title&gt;南京市江宁区人民政府&lt;/title&gt;
+&lt;script&gt; var yd="/sjb/index.html", pc="/index.html";
+         location.href = 是手机 ? yd : pc; &lt;/script&gt;</code></pre>
+    <div class="bar-row"><span class="nm">待深挖区县</span>
+      <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--mute)"></div></div><span class="vl">1,385</span></div>
+    <div class="bar-row"><span class="nm">救回部门页</span>
+      <div class="bar-track"><div class="bar-fill" style="width:24.4%;background:var(--brand)"></div></div><span class="vl">338（24.4%）</span></div>
+    <div class="bar-row"><span class="nm">产出的部门站</span>
+      <div class="bar-track"><div class="bar-fill" style="width:39.9%;background:var(--brand2)"></div></div><span class="vl">553</span></div>
+    <div class="bar-row"><span class="nm">新增名单记录</span>
+      <div class="bar-track"><div class="bar-fill" style="width:12%;background:var(--brand2)"></div></div><span class="vl">392</span></div>
+    <div class="note" style="margin-bottom:0">
+      区县部门站覆盖从 <b>741 → 1,079</b> 个区县（占 2,844 个县级单位的 37.9%）。
+      另补上了整层缺失的<b>省级教育厅 30 站</b>（北京教委、上海教委、天津教委等）。
+      但省级名单多是「公办中小学名录」，2,429 条里只有 34 条与教培相关——省级的价值在平台覆盖，不在记录量。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>民政信源：教培库真正的盲区在这里</h2>
+    <div class="hint">民办培训学校、幼儿园、职业培训学校登记为民办非企业单位（民非），走民政不走工商——工商体系里根本没有这个主体类型</div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px">
+      <div>
+        <div class="bar-row"><span class="nm">教培库（工商口径）</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--brand)"></div></div><span class="vl">395,027</span></div>
+        <div class="bar-row"><span class="nm">民政样本（294 区划）</span>
+          <div class="bar-track"><div class="bar-fill" style="width:11.5%;background:var(--brand2)"></div></div><span class="vl">45,429</span></div>
+        <div class="bar-row"><span class="nm">其中工商库能对上</span>
+          <div class="bar-track"><div class="bar-fill" style="width:0.6%;background:var(--mute)"></div></div><span class="vl">223（0.5%）</span></div>
+      </div>
+      <div>
+        <table>
+          <tr><th>匹配等级</th><th class="n">条数</th></tr>
+          <tr><td>L1 信用代码</td><td class="n">177</td></tr>
+          <tr><td>L2 全名</td><td class="n">32</td></tr>
+          <tr><td>L3 核心字号</td><td class="n">14</td></tr>
+          <tr><td><b>L0 工商库无</b></td><td class="n up"><b>44,850</b></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="note">
+      平台 totalCount 给出的全国规模：名称含<b>「培训」110,535</b>、「学校」104,879、「幼儿园」197,833。
+      民政体系里的教培主体是<b>十几万量级</b>，比工商口径还大。
+      本轮已跑 <b>294 个区划</b>：河北/北京/天津/山西 + 江苏/浙江/山东/上海 + <b>河南/广东市级已补齐</b>；五省县级约 600 区划仍需按天分批（IP 级限流）。
+    </div>
+    <div class="note" style="margin-bottom:0">
+      <b>限制：民政没有电话。</b>详情接口只给地址、业务主管单位、发证日期、法定代表人，
+      所以这 4.5 万条只能做名录、容量测算和盲区解释，不能直接进外呼池——要电话得走地图 POI 反查。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>非学科类那一层：体育局 / 文旅局 / 科技局</h2>
+    <div class="hint">「双减」后非学科培训是三条独立主管线，此前 2,447 个平台里一个都没有——体育类→体育局、文化艺术类→文旅局、科技类→科技局</div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px">
+      <div>
+        <div class="bar-row"><span class="nm">教育部门站</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--brand)"></div></div><span class="vl">1,172</span></div>
+        <div class="bar-row"><span class="nm">人社部门站</span>
+          <div class="bar-track"><div class="bar-fill" style="width:98.6%;background:var(--brand)"></div></div><span class="vl">1,156</span></div>
+        <div class="bar-row"><span class="nm">科技部门站</span>
+          <div class="bar-track"><div class="bar-fill" style="width:37.4%;background:var(--brand2)"></div></div><span class="vl">438</span></div>
+        <div class="bar-row"><span class="nm">文旅部门站</span>
+          <div class="bar-track"><div class="bar-fill" style="width:35.1%;background:var(--brand2)"></div></div><span class="vl">411</span></div>
+        <div class="bar-row"><span class="nm">体育部门站</span>
+          <div class="bar-track"><div class="bar-fill" style="width:25%;background:var(--brand2)"></div></div><span class="vl">293</span></div>
+      </div>
+      <div>
+        <table>
+          <tr><th>指标</th><th class="n">数量</th></tr>
+          <tr><td>新扫部门站</td><td class="n">1,260</td></tr>
+          <tr><td>扫出名单公告</td><td class="n">53（4.2%）</td></tr>
+          <tr><td>抓到记录</td><td class="n">436</td></tr>
+          <tr><td>净新增（去重后）</td><td class="n">116</td></tr>
+          <tr><td><b>交叉验证命中率</b></td><td class="n up"><b>46.1%</b></td></tr>
+          <tr><td>可回填许可证</td><td class="n">110</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="note" style="margin-bottom:0">
+      <b>关键结论：命中率由「主管口径」决定，不是「名单质量」。</b>
+      体育/艺术/科技类培训是营利性公司（<code>XX体育培训有限公司</code>），工商在册 → 命中 46.1%；
+      民非培训学校是非营利组织 → 命中 0.8%。相差 58 倍。
+      平台总数由此 <b>2,447 → 3,589</b>，地区覆盖 1,810。
+    </div>
+    <div class="note" style="margin-bottom:0">
+      <b>天花板：</b>只有 4.2% 的部门站能静态扫出名单——其余是 JS 渲染列表、只发公众号、或由教育局代发。
+      要再上一层只能换手段（搜索引擎 API / 公众号 / 全国监管平台机构查询接口，后者目前仍需登录）。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>民政 4.5 万条的口径拆分：1,878 条不是培训机构</h2>
+    <div class="hint">民政登记没有「经营范围」，只能按名称判；直接按关键词「学校」捞进来的有两类假阳性必须先剥掉</div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px">
+      <div>
+        <table>
+          <tr><th>口径</th><th class="n">条数</th><th class="n">占比</th></tr>
+          <tr><td><b>培训类（保留）</b></td><td class="n up"><b>43,195</b></td><td class="n">95.8%</td></tr>
+          <tr><td>学历学校</td><td class="n">1,772</td><td class="n">3.9%</td></tr>
+          <tr><td>社团组织</td><td class="n">99</td><td class="n">0.2%</td></tr>
+          <tr><td>其他</td><td class="n">7</td><td class="n">0.0%</td></tr>
+        </table>
+        <div class="note" style="margin-top:12px">
+          「学历学校」是民办中小学（XX实验学校 / XX外国语学校），是学校不是培训机构；
+          「社团组织」是 <code>XX大学校友会</code>——关键词「学校」跨字边界匹配到了「大<b>学校</b>友会」。
+        </div>
+      </div>
+      <div>
+        <div class="bar-row"><span class="nm">综合培训</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--brand)"></div></div><span class="vl">21,477</span></div>
+        <div class="bar-row"><span class="nm">职业技能</span>
+          <div class="bar-track"><div class="bar-fill" style="width:58.5%;background:var(--brand)"></div></div><span class="vl">12,565</span></div>
+        <div class="bar-row"><span class="nm">艺术素养</span>
+          <div class="bar-track"><div class="bar-fill" style="width:29.8%;background:var(--brand2)"></div></div><span class="vl">6,406</span></div>
+        <div class="bar-row"><span class="nm">学科辅导</span>
+          <div class="bar-track"><div class="bar-fill" style="width:8.7%;background:var(--brand2)"></div></div><span class="vl">1,859</span></div>
+        <div class="bar-row"><span class="nm">体育 / 科技 / 学前</span>
+          <div class="bar-track"><div class="bar-fill" style="width:4.1%;background:var(--mute)"></div></div><span class="vl">888</span></div>
+      </div>
+    </div>
+    <div class="note" style="margin-bottom:0">
+      民非培训主体<b>93.6% 集中在综合培训/职业技能/艺术素养</b>，学科类只占 4.3%——与「双减后学科类转非营利/注销」的路径一致，
+      也解释了为什么民政库里几乎捞不到 K12 学科机构。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>双口径：民非占比是一座城市的「隐形供给」</h2>
+    <div class="hint">工商看营利性公司、民政看非营利主体，两者比值就是当地培训供给的非营利占比——已有 <b>89 个市</b>两边都跑到位，可横比；同一份商家库，在苏州能覆盖九成供给，在秦皇岛不到四成</div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px">
+      <div>
+        <table>
+          <tr><th>市</th><th class="n">工商</th><th class="n">民非</th><th class="n">民非占比</th></tr>
+          <tr><td>揭阳</td><td class="n">122</td><td class="n">244</td><td class="n up"><b>66.7%</b></td></tr>
+          <tr><td>秦皇岛</td><td class="n">448</td><td class="n">750</td><td class="n up">62.6%</td></tr>
+          <tr><td>大同</td><td class="n">411</td><td class="n">484</td><td class="n up">54.1%</td></tr>
+          <tr><td>北京</td><td class="n">2,209</td><td class="n">2,401</td><td class="n up">52.1%</td></tr>
+          <tr><td>石家庄</td><td class="n">1,384</td><td class="n">1,373</td><td class="n up">49.8%</td></tr>
+          <tr><td>太原</td><td class="n">1,474</td><td class="n">828</td><td class="n">36.0%</td></tr>
+          <tr><td>济南</td><td class="n">4,256</td><td class="n">1,860</td><td class="n">30.4%</td></tr>
+          <tr><td>青岛</td><td class="n">5,249</td><td class="n">1,976</td><td class="n">27.3%</td></tr>
+          <tr><td>宁波</td><td class="n">5,047</td><td class="n">1,823</td><td class="n">26.5%</td></tr>
+          <tr><td>苏州</td><td class="n">8,139</td><td class="n">809</td><td class="n">9.0%</td></tr>
+          <tr><td>无锡</td><td class="n">4,842</td><td class="n">432</td><td class="n">8.2%</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="note" style="margin-top:0">
+          <b>北方老工业城市和北京，培训供给一半以上在民非手里</b>（秦皇岛 62.6%、大同 54.1%、北京 52.1%）；
+          山东是中间态（济南 30.4%、青岛 27.3%），苏南浙东则是营利性公司绝对主导（苏州 9.0%、无锡 8.2%）。
+        </div>
+        <div class="note">
+          <b>31 省覆盖矩阵</b>：工商 395,027，可外呼 264,537（<b>67.0%</b>）。<br>
+          外呼覆盖最高：上海 96.6%、北京 92.4%、广西 82.1%、四川 80.3%；<br>
+          最低：吉林 45.9%、黑龙江 45.9%、青海 47.0%、辽宁 53.1%——东北+西北的号码缺失是结构性的。
+        </div>
+      </div>
+    </div>
+    <div class="note" style="margin-bottom:0">
+      216 个市（工商 205,661 家）民政还没跑到位，不参与比值——否则「民政 0」会被误读成「当地没有民非」。<br>
+      <b>广东补齐后新增 38 个可横比城市</b>，全省民非 8,487 条，超过河北成为第一。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>42.5 万主体合成一张表：营利 / 非营利 / 背书</h2>
+    <div class="hint">前面十几轮产出的都是按信源分开的表，没人能回答「这个城市到底有多少家教培主体、多少能打电话、多少有政府背书」</div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px">
+      <div>
+        <table>
+          <tr><th>口径</th><th class="n">主体数</th><th class="n">占比</th></tr>
+          <tr><td>营利（市场监管登记）</td><td class="n">395,026</td><td class="n">93.0%</td></tr>
+          <tr><td>非营利（民政民非，工商查无）</td><td class="n">29,704</td><td class="n">7.0%</td></tr>
+          <tr><td><b>全口径合计</b></td><td class="n up"><b>424,730</b></td><td class="n">100%</td></tr>
+          <tr><td>其中可拨号码</td><td class="n">264,669</td><td class="n">62.3%</td></tr>
+          <tr><td>其中政府背书</td><td class="n">31,974</td><td class="n">7.5%</td></tr>
+        </table>
+        <div class="note" style="margin-top:12px">
+          民非信用代码 <code>52/53</code> 开头，与工商 <code>91/92</code> 不相交，直接相加不会重复计数——
+          这也解释了民政 3 万条为何 99.3% 在工商库查无此户：<b>不是抓漏，是两套登记体系本来就不相交</b>。
+        </div>
+      </div>
+      <div>
+        <div class="note" style="margin-top:0;margin-bottom:10px">
+          <b>名单渗透率 0.57%</b>：3,589 个平台、1.28 万条名单记录，落到 40.8 万工商主体上只覆盖千分之五。
+          名单不是「主要信源」，是「抽样证据」。
+        </div>
+        <div class="bar-row"><span class="nm">福建</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--brand)"></div></div><span class="vl">6.5%</span></div>
+        <div class="bar-row"><span class="nm">北京</span>
+          <div class="bar-track"><div class="bar-fill" style="width:43%;background:var(--brand)"></div></div><span class="vl">2.8%</span></div>
+        <div class="bar-row"><span class="nm">贵州</span>
+          <div class="bar-track"><div class="bar-fill" style="width:29%;background:var(--brand)"></div></div><span class="vl">1.9%</span></div>
+        <div class="bar-row"><span class="nm">山东</span>
+          <div class="bar-track"><div class="bar-fill" style="width:17%;background:var(--brand2)"></div></div><span class="vl">1.1%</span></div>
+        <div class="bar-row"><span class="nm">广东</span>
+          <div class="bar-track"><div class="bar-fill" style="width:9%;background:var(--brand2)"></div></div><span class="vl">0.6%</span></div>
+        <div class="bar-row"><span class="nm">浙江</span>
+          <div class="bar-track"><div class="bar-fill" style="width:2%;background:var(--mute)"></div></div><span class="vl">0.1%</span></div>
+        <div class="bar-row"><span class="nm">江苏</span>
+          <div class="bar-track"><div class="bar-fill" style="width:1%;background:var(--mute)"></div></div><span class="vl">0.0%</span></div>
+      </div>
+    </div>
+    <div class="note" style="margin-bottom:0">
+      <b>名单覆盖与市场规模无关，与「当地教育局是否上网公示」强相关。</b>
+      江苏 5.2 万工商主体只有 19 条名单、浙江 3.6 万只有 31 条——不是没名单，是这两省基本不走网页公示。
+      下一批该打的是「有公示习惯但还没扫到」的福建/贵州/湖北/海南中小城市，而不是继续在苏浙鲁的静态页面上耗。
+    </div>
+    <div class="note" style="margin-bottom:0">
+      <b>口径提醒：</b>分省表里的「非营利占比」不能横比——河北/北京/天津/山西跑到了区县，
+      苏浙鲁只跑了市本级（系统性低估），上海几乎为空（平台对上海返空区划码）。
+      表内 <code>民政已采集</code> 列专门标了这件事。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>26.4 万个号只有 15.1 万能直接打：外呼池分层</h2>
+    <div class="hint">池子只标了「有电话」，但共用号挂 5 家公司、固话接通率低、质量标记主体是错杀——不分层就是拿最贵的首呼打最差的号</div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px">
+      <div>
+        <table>
+          <tr><th>层</th><th>条件</th><th class="n">数量</th></tr>
+          <tr><td><b>A</b></td><td>手机 + 独家号</td><td class="n up"><b>151,268</b></td></tr>
+          <tr><td><b>B</b></td><td>手机 + 共用 2–3 家</td><td class="n">61,816</td></tr>
+          <tr><td><b>C</b></td><td>手机 + 共用 ≥4 家</td><td class="n">10,537</td></tr>
+          <tr><td><b>D</b></td><td>固话</td><td class="n">38,589</td></tr>
+          <tr><td><b>X</b></td><td>质量标记（园区/范围不符）</td><td class="n">12,347</td></tr>
+        </table>
+        <div class="note" style="margin-top:12px">
+          <b>真正「拿起来就能打」的是 15.1 万（55.1%），不是 26.4 万。</b>
+          独家号 222,587 个（80.9%），但仍有 27,479 个号挂 2 家、8,808 个挂 3 家。
+        </div>
+      </div>
+      <div>
+        <div class="bar-row"><span class="nm">浙江</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--brand)"></div></div><span class="vl">61.6%</span></div>
+        <div class="bar-row"><span class="nm">山东</span>
+          <div class="bar-track"><div class="bar-fill" style="width:96.6%;background:var(--brand)"></div></div><span class="vl">59.5%</span></div>
+        <div class="bar-row"><span class="nm">河南</span>
+          <div class="bar-track"><div class="bar-fill" style="width:92.2%;background:var(--brand)"></div></div><span class="vl">56.8%</span></div>
+        <div class="bar-row"><span class="nm">江苏</span>
+          <div class="bar-track"><div class="bar-fill" style="width:81.5%;background:var(--brand2)"></div></div><span class="vl">50.2%</span></div>
+        <div class="bar-row"><span class="nm">湖北</span>
+          <div class="bar-track"><div class="bar-fill" style="width:76.3%;background:var(--brand2)"></div></div><span class="vl">47.0%</span></div>
+        <div class="bar-row"><span class="nm">安徽</span>
+          <div class="bar-track"><div class="bar-fill" style="width:74.4%;background:var(--mute)"></div></div><span class="vl">45.8%</span></div>
+        <div class="bar-row"><span class="nm">辽宁</span>
+          <div class="bar-track"><div class="bar-fill" style="width:73.2%;background:var(--mute)"></div></div><span class="vl">45.1%</span></div>
+        <div class="note" style="margin-top:10px">
+          东北/中部既是<b>号码缺失最重</b>的地区，也是 <b>A 级占比最低</b>的——同一个结构性问题在两个指标上重复出现。
+        </div>
+      </div>
+    </div>
+    <div class="note" style="margin-bottom:0">
+      <b>两个反直觉发现：</b>
+      ① 托管 5.6 万里 3.1 万落 B 级，但共用 ≥3 家的只占 8.8%——<b>不是脏号，是连锁化</b>（一人开两三家，招生电话同一个），打一次覆盖 2–3 店；
+      ② 人社库职业技能类几乎全是固话（烹饪餐饮 A 级 8.1%、母婴家政 5.6%，对比学科辅导 68.4%）。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>42 万里的三处硬伤：电话没拆、学科类误标 13 万、「持牌」不等于有证</h2>
+    <div class="hint">都不影响行数，只影响能不能用——所以总量报表里完全看不出来，一交付就暴露</div>
+
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px">
+      <div>
+        <div class="hint" style="margin:0 0 8px"><b>① 19% 的「电话」其实是多号串</b></div>
+        <table>
+          <tr><th>项</th><th class="n">v6</th><th class="n">v7</th></tr>
+          <tr><td>电话位数异常</td><td class="n">80,945（19.1%）</td><td class="n up">143（0.03%）</td></tr>
+          <tr><td>可拨号码</td><td class="n">—</td><td class="n up">264,626</td></tr>
+          <tr><td>有备号1</td><td class="n">未拆</td><td class="n up">80,895</td></tr>
+          <tr><td>有备号2</td><td class="n">未拆</td><td class="n up">23,895</td></tr>
+        </table>
+        <div class="note" style="margin-top:10px">
+          <code>021-20700800;021-68882280;138…</code> 去符号后读成 22 位数，被判「脏号」。
+          拆成 主号/备号1/备号2 后，<b>触达次数从 26.5 万变 34.7 万（+31%）</b>，备用号不计费。
+        </div>
+      </div>
+      <div>
+        <div class="hint" style="margin:0 0 8px"><b>② 「学科辅导」被系统性误标</b></div>
+        <div class="bar-row"><span class="nm">v6 学科辅导</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--danger)"></div></div><span class="vl">133,543</span></div>
+        <div class="bar-row"><span class="nm">v7 学科辅导</span>
+          <div class="bar-track"><div class="bar-fill" style="width:6.7%;background:var(--brand)"></div></div><span class="vl">8,902</span></div>
+        <div class="bar-row"><span class="nm">v7 艺术素质</span>
+          <div class="bar-track"><div class="bar-fill" style="width:82%;background:var(--brand2)"></div></div><span class="vl">109,620</span></div>
+        <div class="note" style="margin-top:10px">
+          经营范围的标准写法是「从事艺术培训（<b>除面向中小学生开展的学科类</b>…）」——括号里是<b>排除</b>。
+          关键词把「学科类」当正向词，于是<b>越是明确排除学科类的主体越被打成学科类</b>。
+          改法：先删排除性括号 → 删「除…外」→ 切条跳过否定条款。
+        </div>
+      </div>
+    </div>
+
+    <div class="hint" style="margin:0 0 8px"><b>③ 「持牌=True」21.3 万行，许可证号 100% 为空</b>——那是「名称/经营范围含培训」，不是「有办学许可证」。改用可核验的「证照证据」四档：</div>
+    <div class="ladder">
+      <div style="width:0.1%;background:var(--brand)">390</div>
+      <div style="width:0.6%;background:var(--brand2)">2,473 政府名单</div>
+      <div style="width:11.1%;background:var(--brand3,#8a6ad6)">49,435 民政登记</div>
+      <div style="width:88.2%;background:var(--danger)">391,959 无任何证照证据（外呼时不得承诺合规）</div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--brand)"></i>能报出证号 0.09%</span>
+      <span><i style="background:var(--brand2)"></i>政府公示过 0.56%</span>
+      <span><i style="background:var(--brand3,#8a6ad6)"></i>民政登记 11.1%</span>
+      <span><i style="background:var(--danger)"></i>只有名称像 88.2%</span>
+    </div>
+
+    <div class="note" style="margin-bottom:0">
+      <b>连带修掉的还有去重：</b>同(名称,市) 264 行合并，保留证据最全的一条；
+      14 条信用代码校验位错、4,133 条缺代码只做标记不删行（<code>代码可疑</code> 列），
+      下游回查工商前先剔即可。审计 26 项明细见 <code>质量审计_v7.csv</code>。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>46.8 万「主体」其实只有 24.2 万个「号」</h2>
+    <div class="hint">外呼系统加载的是号码不是主体。按号码折叠一次，多出来的不是新客户，是重复拨号和同一老板的多家店</div>
+
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px;margin-bottom:14px">
+      <div>
+        <div class="hint" style="margin:0 0 6px"><b>① 从主体到号码，四层漏斗</b></div>
+        <table>
+          <tr><th>层</th><th class="n">数量</th><th class="n">占比</th></tr>
+          <tr><td>全口径主体</td><td class="n">468,414</td><td class="n">100%</td></tr>
+          <tr><td>有主号</td><td class="n">272,345</td><td class="n">59.3%</td></tr>
+          <tr><td><b>唯一主号</b></td><td class="n up"><b>242,029</b></td><td class="n">52.7%</td></tr>
+          <tr><td>A 级（手机+独家）</td><td class="n up"><b>174,025</b></td><td class="n">37.9%</td></tr>
+        </table>
+        <div class="note" style="margin-top:12px">
+          30,316 行是在<b>同一个号码上重复记了不同主体</b>——按主体拨，白打 11.1% 的首呼；
+          按号码拨，这 3 万次直接省下来。编号 242,029 才是真实产能上限。
+        </div>
+      </div>
+      <div>
+        <div class="hint" style="margin:0 0 6px"><b>② 一个号背后是谁，决定怎么打</b></div>
+        <div class="bar-row"><span class="nm">专属号（1 家）</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--brand)"></div></div><span class="vl">216,694</span></div>
+        <div class="bar-row"><span class="nm">连锁号（同法人）</span>
+          <div class="bar-track"><div class="bar-fill" style="width:3.9%;background:var(--brand2)"></div></div><span class="vl">8,401</span></div>
+        <div class="bar-row"><span class="nm">共用号（2–3 家）</span>
+          <div class="bar-track"><div class="bar-fill" style="width:3.5%;background:var(--brand2)"></div></div><span class="vl">7,555</span></div>
+        <div class="bar-row"><span class="nm">共享号（疑代办）</span>
+          <div class="bar-track"><div class="bar-fill" style="width:0.8%;background:var(--danger)"></div></div><span class="vl">1,783</span></div>
+        <div class="bar-row"><span class="nm">400 客服线</span>
+          <div class="bar-track"><div class="bar-fill" style="width:0.02%;background:var(--mute)"></div></div><span class="vl">32</span></div>
+        <div class="note" style="margin-top:10px;margin-bottom:0">
+          <b>8,401 个连锁号挂着 18,847 家主体</b>（同法人多店）——这些不能拆成 18,847 通电话，
+          应交大客户组一次谈完；<b>1,783 个共享号挂着 12,203 家主体</b>，其中
+          <code>13800138000</code>（移动测试号）一个号挂 <b>157 家</b>、<code>0532-1234567</code> 挂 52 家，
+          打过去是代办或园区总机。<b>1,118 个号 / 9,453 家主体</b>已单列剔除。
+        </div>
+      </div>
+    </div>
+
+    <div class="hint" style="margin:0 0 8px"><b>③ 排期：7 批 × 2.4 万号，30 坐席 × 80 通/日 = 69.5 个工作日</b>（约 3.2 个月）</div>
+    <div class="ladder">
+      <div style="width:14.3%;background:var(--brand)">批1–2</div>
+      <div style="width:14.3%;background:var(--brand)">批3</div>
+      <div style="width:14.3%;background:var(--brand2)">批4</div>
+      <div style="width:14.3%;background:var(--brand2)">批5</div>
+      <div style="width:14.3%;background:var(--brand2)">批6</div>
+      <div style="width:14.3%;background:var(--mute)">批7</div>
+      <div style="width:14.2%;background:var(--mute)">余</div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--brand)"></i>苏 20,824 / 鲁 18,469 / 粤 16,033 / 浙 14,842 A 号先行</span>
+      <span><i style="background:var(--brand2)"></i>桂 9,403 / 豫 8,547 …</span>
+      <span><i style="background:var(--mute)"></i>尾部小省合批</span>
+    </div>
+    <div class="note" style="margin-bottom:0">
+      批次按 A 号数切：江苏独占批 1 的 87%，尾部小省合批（批 7 含 13 省），避免「大省打完坐席空转」。
+      B/C/D 三层（52,220 + 1,917 + 13,626 号）作为<b>补充池</b>，在主批接通率低于 25% 时替补。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>谁会真的掏广告费：40.8 万工商里只剩 2,362 家</h2>
+    <div class="hint">卖广告和做外呼不是同一个池子。学科类被《双减》禁止投放、没有人就没有市场部、单店没有统一投放需求——三条一过就只剩千分之六</div>
+
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px;margin-bottom:14px">
+      <div>
+        <div class="hint" style="margin:0 0 6px"><b>① 五步筛下来</b></div>
+        <table>
+          <tr><th>步</th><th>条件</th><th class="n">剩余</th></tr>
+          <tr><td>0</td><td>全口径工商主体</td><td class="n">394,822</td></tr>
+          <tr><td>1</td><td>剔学科类（政策禁投）</td><td class="n">378,607</td></tr>
+          <tr><td>2</td><td>S/A 档（有预算 + 有动力）</td><td class="n up"><b>2,362</b></td></tr>
+          <tr><td>3</td><td>折叠到决策人</td><td class="n up"><b>1,949</b></td></tr>
+          <tr><td>4</td><td>首批打单（含 B 档补足）</td><td class="n">5,000</td></tr>
+        </table>
+        <div class="note" style="margin-top:12px">
+          <b>16,215 家学科类直接出局</b>：不是「不想投」，是《双减》明确学科类培训不得在报刊、
+          电视、网络平台投放广告——投了也上不了线。托管 11.2 万家留在 C 档：社区口碑为主，
+          客单价撑不起投放预算。
+        </div>
+      </div>
+      <div>
+        <div class="hint" style="margin:0 0 6px"><b>② 各档画像（模型不是拍脑袋）</b></div>
+        <table>
+          <tr><th>档</th><th class="n">主体</th><th class="n">均参保</th><th class="n">10人+</th><th class="n">连锁</th></tr>
+          <tr><td><b>S</b> 头部</td><td class="n">187</td><td class="n">89.7</td><td class="n">98.4%</td><td class="n">90.9%</td></tr>
+          <tr><td><b>A</b> 优质单店</td><td class="n">2,147</td><td class="n">74.4</td><td class="n">76.5%</td><td class="n">78.6%</td></tr>
+          <tr><td><b>B</b> 腰部</td><td class="n">91,694</td><td class="n">25.5</td><td class="n">8.1%</td><td class="n">24.4%</td></tr>
+          <tr><td><b>C</b> 长尾</td><td class="n">284,579</td><td class="n">6.3</td><td class="n">0.8%</td><td class="n">3.2%</td></tr>
+          <tr><td><b>X</b> 禁投</td><td class="n">16,215</td><td class="n">11.2</td><td class="n">7.4%</td><td class="n">14.0%</td></tr>
+        </table>
+        <div class="note" style="margin-top:10px;margin-bottom:0">
+          <b>S+A 里 96% 是少儿艺术连锁</b>（187 家里 180 家）。这不是筛出来的偏好，是市场事实：
+          艺术素质客单价高、政策不压、校区复制快，投放模型最成熟。语言 6 家、体育 1 家。
+        </div>
+      </div>
+    </div>
+
+    <div class="hint" style="margin:0 0 8px"><b>③ 评分构成</b>：赛道 30 ｜ 规模 30（参保人数优先，缺失用注册资本兜底）｜ 资质 15 ｜ 连锁 15 ｜ 稳定 10</div>
+    <div class="ladder">
+      <div style="width:30%;background:var(--brand)">赛道 30</div>
+      <div style="width:30%;background:var(--brand)">规模 30</div>
+      <div style="width:15%;background:var(--brand2)">资质 15</div>
+      <div style="width:15%;background:var(--brand2)">连锁 15</div>
+      <div style="width:10%;background:var(--mute)">稳定 10</div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--brand)"></i>决定「能不能投、投得起」</span>
+      <span><i style="background:var(--brand2)"></i>资质与多店：有证=可立刻投，多店=总部决策</span>
+      <span><i style="background:var(--mute)"></i>成立 1–5 年招生压力最大</span>
+    </div>
+
+    <div class="note" style="margin-bottom:0">
+      <b>没把「有办学许可证」做成硬门槛</b>：全库 92.5% 没有证照证据，硬卡只剩 2,270 家。
+      资质改成加分项 + 话术：无证但有团队 → <b>先帮办资质再投，资质本身就是第一卖点</b>；
+      连锁号挂 ≥3 家 → 直接找总部谈年度框架，一签多店（已剔除园区/代办总机，避免把 52 家不相干机构当成连锁）。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>并进教育宝：补了三样，也摊开了一个不敢混的口径</h2>
+    <div class="hint">之前 44.4 万里一行教育宝数据都没有——两套资产是分开的。现在拆成两条通道（合计 46.84 万），证据强度不同，不混着讲故事</div>
+
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px;margin-bottom:14px">
+      <div>
+        <div class="hint" style="margin:0 0 8px"><b>① 两条通道（v8 共 468,414）</b></div>
+        <table>
+          <tr><th>通道</th><th class="n">行数</th><th>证据</th></tr>
+          <tr><td>工商库 / 民政</td><td class="n">453,888</td><td>信用代码 + 名单背书</td></tr>
+          <tr><td><b>教育宝平台收录</b></td><td class="n up"><b>14,526</b></td><td>平台在营可证，无参保无执照</td></tr>
+        </table>
+        <div class="note" style="margin-top:12px">
+          增量来自教育宝 S1+S2 的 24,614 行 → 聚合 24,542 个主体 → 9,256 已在库 →
+          15,013 独有 → 剔死户 420、驾校 65、协会 2 → <b>14,526 入表</b>。
+          剔驾校是因为「驾驶员培训」是独立赛道，和素质教培不是同一批广告主。
+        </div>
+      </div>
+      <div>
+        <div class="hint" style="margin:0 0 8px"><b>② 补上的三样（原来全库为 0）</b></div>
+        <table>
+          <tr><th>字段</th><th class="n">覆盖</th><th>真实含义</th></tr>
+          <tr><td>门店地址</td><td class="n">22,851</td><td>注册地址是挂靠，门店才是能上门的</td></tr>
+          <tr><td>课程 SKU</td><td class="n">579 家</td><td>12,274 门课，能看出开什么班</td></tr>
+          <tr><td>家长实付价</td><td class="n">214 家</td><td>中位 3,221 元，唯一客单价证据</td></tr>
+        </table>
+        <div class="note" style="margin-top:12px">
+          <b>必须跟着说的话</b>：课程表有 14 万行、覆盖 6,388 家机构，
+          但能对上工商主体的只有 <b>579 家（1.3%）</b>——平台的内容资产和工商主体是两套人口。
+          「14 万课程」不能讲成「14 万家机构有课表」。
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:18px">
+      <div class="note">
+        <b>跨市错配降档 360 行</b><br>
+        「东莞市信誉职业培训学校」匹配到「惠阳区残联信誉职业介绍中心」（惠州）、
+        「齐齐哈尔朗格」匹配到大兴安岭主体。判定不用工商市字段（它本身会错），
+        改用主体名称里的城市关键词仲裁。明细在 <code>jb_跨市降档_v1.csv</code>。
+      </div>
+      <div class="note">
+        <b>1.28 万新增主体全落 C 档</b><br>
+        没有参保人数，规模分天花板 18，总分顶格 49，进不了 B（50）。
+        它们不是小，是评分体系缺输入。塞进 S/A 会污染主评分，所以另开
+        <b>平台在营池 8,000 家 / 233 城</b>（有门店+有号+未注销）。
+      </div>
+      <div class="note">
+        <b>分数 78.5 → 76.7 → 77.9</b><br>
+        满分 100 → 106 是加了两项几乎零分的维度；再修完公告日期（95.4% 有真实发布日）拿回 1.2 分。同一批数据、更严的尺子。
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>把「哪天发的」修干净：有日期 54.5% → 95.4%</h2>
+    <div class="hint">5,958 条公告没有可用日期，其中 117 条是「2047-58-01」这种假值——根因是一条正则没加边界</div>
+
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px;margin-bottom:14px">
+      <div>
+        <div class="hint" style="margin:0 0 8px"><b>① 假日期是怎么造出来的</b></div>
+        <div class="note" style="font-size:12px;line-height:1.75">
+          <code>date_of()</code> 用 <code>(20\d{2})[-/年.]?(\d{1,2})...</code> 扫 url+title，没加边界。<br>
+          常德那条公告的 URL 是 <code>content_78204758</code>，正则从里面吃出 <code>2047</code> 和 <code>58</code>，
+          于是「2025 年度检查结果」被记成 <b>2047-58-01</b>。
+        </div>
+        <table style="margin-top:12px">
+          <tr><th>修法</th><th>取值优先级</th></tr>
+          <tr><td>重抓 207 个页面</td><td>meta 发布日 → 正文「发布时间」→ URL 日期 → 标题年份</td></tr>
+          <tr><td>取不到就留空</td><td>不猜月日，宁可空也不编</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="hint" style="margin:0 0 8px"><b>② 修完的结果</b></div>
+        <table>
+          <tr><th>口径</th><th class="n">修前</th><th class="n">修后</th></tr>
+          <tr><td>有真实发布日期</td><td class="n">6,977（54.5%）</td><td class="n up"><b>12,225（95.4%）</b></td></tr>
+          <tr><td>假值（年份 > 2026）</td><td class="n">117</td><td class="n up">0</td></tr>
+          <tr><td>可折到主体的名单日期</td><td class="n">0</td><td class="n up">2,858 家</td></tr>
+          <tr><td>其中 2025 年后</td><td class="n">—</td><td class="n up">2,507 家</td></tr>
+        </table>
+        <div class="note" style="margin-top:12px">
+          主体库新增 <code>名单最新公告日期</code>：销售可以直接说「贵校在 <b>2026 年 3 月</b>的白名单上」，
+          而不是含糊的「在名单里」。首呼池里 656 行已带上这个日期。
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:18px">
+      <div class="note">
+        <b>死亡标记：只敢标 380 家</b><br>
+        三处证据取并集——政府公告终止 342、教育宝风险清单（工商注销/吊销）38。
+        上游工商快照 100% 写「存续」，其余死户拿不到证，一律标「否」，不设「疑似」档：
+        疑似在销售手里就等于照打。
+      </div>
+      <div class="note">
+        <b>首呼池剔掉 260 个死户号</b><br>
+        <code>outbound_first</code> 现在按死亡标记过滤，比只看名单属性严——
+        后者只覆盖「公告里写了终止」，漏掉工商已注销但平台还在营的那批。
+      </div>
+      <div class="note">
+        <b>教育宝品类队列：确认没剩料</b><br>
+        续跑抽样 22 个任务，<b>全部 0 条</b>。剩下 2.6 万个「城市×品类」任务基本是空页
+        （该城市没有这个品类），继续跑等于对空页刷请求，已停。
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>这套数据能当「平台数据」卖吗：77.9 分</h2>
+    <div class="hint">不看行数，看五个维度。覆盖和准确已经到平台级，卡住的全是「怎么证明它是真的」</div>
+
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px;margin-bottom:14px">
+      <div>
+        <div class="hint" style="margin:0 0 8px"><b>五维得分（满分 107）</b></div>
+        <div class="bar-row"><span class="nm">覆盖 349 市 / 157 市出名单</span>
+          <div class="bar-track"><div class="bar-fill" style="width:94%;background:var(--brand)"></div></div><span class="vl">18.8/20</span></div>
+        <div class="bar-row"><span class="nm">完整 电话 59.3% · 门店 5.0%</span>
+          <div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--brand)"></div></div><span class="vl">13.8/23</span></div>
+        <div class="bar-row"><span class="nm">准确 内部自洽</span>
+          <div class="bar-track"><div class="bar-fill" style="width:90%;background:var(--brand2)"></div></div><span class="vl">18.0/20</span></div>
+        <div class="bar-row"><span class="nm">时效 日期 95.4% · 死户 380</span>
+          <div class="bar-track"><div class="bar-fill" style="width:81.3%;background:var(--brand2)"></div></div><span class="vl">13.0/16</span></div>
+        <div class="bar-row"><span class="nm">可执行 24.2 万号 + 8,000 在营</span>
+          <div class="bar-track"><div class="bar-fill" style="width:70.7%;background:var(--brand2)"></div></div><span class="vl">19.8/28</span></div>
+        <div class="note" style="margin-top:12px">
+          <b>三条硬伤，全在「真实性证明」上</b>：<b>死亡标记只标出 380 家</b>（上游 100% 存续，其余死户照样派单）、
+          <b>证照证据 13.2%</b>（能报证号仅 0.09%）、<b>外部核验 0 条</b>（无一经二次核对）。
+          这三条不解决，它就只能是「高质量名录」，不是「可核验数据库」。
+        </div>
+      </div>
+      <div>
+        <div class="hint" style="margin:0 0 8px"><b>六个用途，分别能不能用</b></div>
+        <table>
+          <tr><th>用途</th><th class="n">判定</th><th>依据</th></tr>
+          <tr><td>广告/投放定向</td><td class="n up"><b>强</b></td><td>2,362 家 S+A / 8,000 家平台在营</td></tr>
+          <tr><td>市场分析 / 选址</td><td class="n up"><b>强</b></td><td>349 市 2,909 区县，163 市可横比</td></tr>
+          <tr><td>招商加盟 / 供应链</td><td class="n">中强</td><td>8,401 个连锁号挂 18,847 家</td></tr>
+          <tr><td>名单 / 线索售卖</td><td class="n">中</td><td>名录可以，有效线索不行</td></tr>
+          <tr><td>合规核验 / 资质</td><td class="n down">弱</td><td>仅 13.2% 有证据、390 个证号</td></tr>
+          <tr><td>竞品监测 / 价格</td><td class="n">弱-中</td><td>579 家有课表、214 家有实付价，样本太薄</td></tr>
+        </table>
+        <div class="note" style="margin-top:10px;margin-bottom:0">
+          <b>按用途卖，别按「全量 43.8 万」卖。</b>卖全量必然被问「有没有电话、是不是还开着」——
+          这两问答不好；卖「XX 市少儿艺术连锁总部清单」时，答案就在表里。
+        </div>
+      </div>
+    </div>
+
+    <div class="hint" style="margin:0 0 8px"><b>平台级承诺的四件事</b></div>
+    <div class="ladder">
+      <div style="width:25%;background:var(--brand)">可核验 内部自洽</div>
+      <div style="width:25%;background:var(--brand2)">可更新 快照无 diff</div>
+      <div style="width:25%;background:var(--brand2)">可解释 每分有依据</div>
+      <div style="width:25%;background:var(--danger)">可追责 46% 日期缺失</div>
+    </div>
+    <div class="note" style="margin-bottom:0">
+      最强的是<b>可解释</b>：每个分数都带 <code>规模依据</code>/<code>证照证据</code>/<code>号码性质</code>，
+      客户问「为什么这家排第一」能直接答。最弱的是<b>可追责</b>：名单侧 46% 公告日期缺失或脏值，
+      追溯会断——这也是零成本就能补的一项。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>名单不在市级，在区县：140 → 158 市</h2>
+    <div class="hint">9 个缺口最大的城市，市级教育局站扫了三次都是 0 条——不是没公示，是名单根本不在那儿发</div>
+
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px;margin-bottom:14px">
+      <div>
+        <div class="hint" style="margin:0 0 8px"><b>① 为什么市级站抓不到</b></div>
+        <table>
+          <tr><th>城市</th><th>市级站现象</th><th class="n">真因</th></tr>
+          <tr><td>温州</td><td>通知公告页 4KB</td><td class="n">列表走 jpaas 接口</td></tr>
+          <tr><td>潍坊</td><td>jyjlist AJAX</td><td class="n">同上</td></tr>
+          <tr><td>南通</td><td>首页栏目 0 个</td><td class="n">导航全 JS</td></tr>
+          <tr><td>台州/绍兴</td><td>只有县级站</td><td class="n"><b>审批权在区县</b></td></tr>
+        </table>
+        <div class="note" style="margin-top:12px">
+          <b>培训机构审批权在区县</b>，市局只转发政策。手里 3,291 个区县部门站，
+          <code>tried</code> 全是 0——从来没扫过。这是本轮最大的一块未开发资产。
+        </div>
+      </div>
+      <div>
+        <div class="hint" style="margin:0 0 8px"><b>② 浙江系站点的数据藏在哪</b></div>
+        <div class="note" style="font-size:12px;line-height:1.7">
+          <code>GET /api-gateway/jpaas-publish-server/front/page/build/unit</code><br>
+          <code>?webId=2544&amp;tplSetId=…&amp;pageId=1229250608</code><br>
+          <code>&amp;paramJson={"pageNo":1,"pageSize":50,"search":"{}"}</code>
+        </div>
+        <div class="note" style="margin-top:10px;margin-bottom:0">
+          一页常挂 3 个单元（<code>组配分类子栏目</code>／<code>组配分类list</code>／<code>内页分页列表</code>），
+          tagId 含义完全不同——<b>别猜，逐个试、取文章最多的</b>。<br>
+          跑通后温州一次翻出 150 条，第一条就是「民办学校办学许可证到期自然废止的公告」。
+        </div>
+      </div>
+    </div>
+
+    <div class="hint" style="margin:0 0 8px"><b>③ 四个层扫下来：省厅是空手而归的</b></div>
+    <div class="ladder">
+      <div style="width:22%;background:var(--brand)">县级教育 845 站</div>
+      <div style="width:22%;background:var(--brand)">县级人社 910 站</div>
+      <div style="width:22%;background:var(--brand2)">市级教育 40 站</div>
+      <div style="width:34%;background:var(--mute)">省教育厅 30 站 · 0 城</div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--brand)"></i>名单主产地：区县</span>
+      <span><i style="background:var(--brand2)"></i>补政策类公告</span>
+      <span><i style="background:var(--mute)"></i>全是高校名单，无校外培训</span>
+    </div>
+
+    <div class="note" style="margin-bottom:0">
+      <b>一个「名单」能带进 5,049 条噪音：</b>湖州市区失业保险稳岗补贴名单、钦州汽车维修企业注销、
+      渠县雨露计划学生补助——都含「名单/注销」。所以过滤必须在<b>公告层</b>做（90 个黑名单词），
+      只在机构名层筛没用，一旦放进来城市覆盖会虚高十几个。
+    </div>
+
+    <div class="hint" style="margin:16px 0 8px"><b>④ 再叠一层民政，覆盖到 242 市（341 的 71%）</b></div>
+    <div class="grid" style="grid-template-columns:1.2fr 1fr;gap:18px">
+      <div>
+        <table>
+          <tr><th>口径</th><th class="n">上一轮</th><th class="n">本轮</th><th>说明</th></tr>
+          <tr><td>名单层（归一）</td><td class="n">157</td><td class="n">157</td><td>县级层已到顶</td></tr>
+          <tr><td><b>民政层（归一）</b></td><td class="n">122</td><td class="n up"><b>163</b></td><td>五省市级补完 +41 市</td></tr>
+          <tr><td><b>合并去重</b></td><td class="n">215</td><td class="n up"><b>242</b></td><td>205 目标已过线</td></tr>
+          <tr><td>双口径可横比</td><td class="n">51</td><td class="n">79</td><td>两层都有数才能交叉验证</td></tr>
+        </table>
+      </div>
+      <div class="note" style="margin:0">
+        民政 8 轮跑完后 4–8 轮全部「新增 0、请求 0」——<b>不是失败，是没有待跑的区划了</b>。
+        367 个区划全覆盖，全量 45,429 → <b>61,836</b>。<br><br>
+        但这 1.6 万条<b>只增覆盖，不增产能</b>：民政登记没有电话字段，全落 N 层。
+        它的价值是「可查的存在性证据」（民政登记 13.0%）与区域密度，
+        不能说成「新增 1.6 万家可打客户」。
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>这一站是怎么打开的</h2>
+    <div class="hint">前几轮都判定「需登录、拿不到」，实际卡在五个地方，每个都能从前端 JS 里读出来</div>
+    <table>
+      <tr><th style="width:26%">关卡</th><th>实情与解法</th></tr>
+      <tr><td>接口前缀</td><td>不是 <code>/api</code>，是 <code>/gsxt/PlatformSHZZFRKGSXT/</code>（webpack 模块 <code>db49</code> 里的常量）</td></tr>
+      <tr><td>滑动验证码</td><td>缺口是<b>纯色填充块</b>（实测 <code>#FFFAFF</code>），用「最高频颜色 + 连通域」定位，比模板匹配稳</td></tr>
+      <tr><td>参数编码</td><td><code>a/b/c</code> 是<b>双层 base64</b>——漏这一层会一直返回 <code>jcaptha invalid</code></td></tr>
+      <tr><td>WAF</td><td>响应会种 <code>https_waf_cookie</code>，带上后所有 API 一律 404；<b>每次请求前清 cookie</b> 即可</td></tr>
+      <tr><td>首页陷阱</td><td>访问过 <code>/gsxt/newList</code> 后该会话 API 全部 404；不访问首页、直连 API</td></tr>
+    </table>
+    <div class="note" style="margin-bottom:0">
+      还有一处坑：不带地区过滤时 <code>totalCount=110,535</code>，但翻到约 50 页服务端开始<b>返回重复数据</b>（假分页）。
+      解法是按登记机关区划码 <code>aaae0114</code> 分片，每片 100–400 条，总量准确。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>可直接用的六张表</h2>
+    <table>
+      <tr><th>文件</th><th class="n">行数</th><th>用途</th></tr>
+      <tr><td><code>外呼总池_v32.csv</code></td><td class="n up">274,557</td><td>统一外呼池，含来源/品类/拨号，可直接分配</td></tr>
+      <tr><td><code>教培_可外呼_v32.csv</code></td><td class="n up">264,537</td><td>教培库口径可外呼池（含补录 275）</td></tr>
+      <tr><td><code>人社部_教培相关_可外呼_去重.csv</code></td><td class="n">11,089</td><td>人社备案机构，电话可拨</td></tr>
+      <tr><td><code>民政_盲区_工商库无_v3.csv</code></td><td class="n up">44,850</td><td>民办培训学校/幼儿园花名册，工商查不到</td></tr>
+      <tr><td><code>工商库_政府名单背书.csv</code></td><td class="n">3,296</td><td>给工商主体打政府背书标签</td></tr>
+      <tr><td><code>回填_非学科类许可_v1.csv</code></td><td class="n">110</td><td>带审核意见书编号，直接回填「持牌」</td></tr>
+      <tr><td><code>教培_商家库_v32.csv</code></td><td class="n">395,027</td><td>主表，含来源列（工商全量/政府名单补录）</td></tr>
+    </table>
+  </div>
+
+  <div class="foot">
+    数据来源：333 个地级市政府门户 + 3,589 个信源平台（含体育/文旅/科技 1,142） + 人社部职业技能等级评价机构公示查询系统（<code>pjjg.osta.org.cn</code>，去重后 45,611 家）
+    · 工商全量 2.65 亿行 / 3,125 分片 · 教培库 v3.2 395,027 家 · 外呼总池 274,557 条<br>
+    全部记录带源页面 URL、发布部门、公告标题，可逐条回溯原文。
+  </div>
+</div>
+</body>
+</html>

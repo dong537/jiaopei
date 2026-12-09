@@ -1,0 +1,32 @@
+﻿source_id,source_name,url,source_type,status,records,pages,name_cov,address_cov,phone_cov,price_cov,province_cov,fields,note,file
+ah_mzt,安徽省民政厅·全省殡葬服务机构名录,https://mz.ah.gov.cn/ztzl/bzgg/bzfwjgmlbyggyxgmjyxgm/120305311.html,官方名录,成功,234,1,234/234,0/234,0/234,0/234,234/234,殡仪馆/公益性公墓/经营性公墓名称 + 地市,单表三列拆分为三类机构,data/ah_mzt.csv
+b2b168,八方资源网·殡葬企业黄页,https://www.b2b168.com/k-binzang/,B2B 黄页,成功,493,14,493/493,400/493,0/493,0/493,0/493,企业名称/所在地/主营产品/员工规模/详情页,列表分页仅到第 13 页,data/b2b168.csv
+baidu_b2b,百度 B2B·祭祀殡葬用品厂家榜,https://b2bdata.baidu.com/rank/all-area/general-supplies/sacrificial-funeral-supplies,B2B 榜单,成功,10,1,10/10,10/10,0/10,10/10,0/10,企业名称/地区/注册资本,榜单仅 10 家,data/baidu_b2b.csv
+bj_mzj,北京市民政局·殡葬收费项目公示,https://mzj.beijing.gov.cn/art/2026/8/19/art_371_692998.html,官方价格公示,成功,16,1,16/16,0/16,0/16,0/16,0/16,价目表名称/PDF 直链,16 份 PDF，本次仅登记链接未下载正文,data/bj_mzj.csv
+fj_mzt,福建省民政厅·经营性公墓和骨灰楼堂基本情况表,https://mzt.fujian.gov.cn/yw/mzdt/201912/t20191213_5151684.htm,官方名录,成功,81,1,81/81,80/81,0/81,0/81,81/81,项目名称/经营单位/所在地,2019 年发布，时效较旧,data/fj_mzt.csv
+fogang,佛冈县·殡葬服务机构收费集中公示,https://www.fogang.gov.cn/ywdt/gggs/tzgg/content/post_2213519.html,官方价格公示,成功,7,1,7/7,0/7,0/7,7/7,7/7,服务项目/收费标准/计费单位,县级收费清单,data/fogang.csv
+gd_mzt,广东省民政厅·经营性公墓基本信息,https://smzt.gd.gov.cn/zwgk/zdly/bygxxgkb/content/post_4983686.html,官方名录,成功,108,1,108/108,108/108,0/108,0/108,108/108,公墓名称/地市/地址,官方表格 108 行,data/gd_mzt.csv
+gl_mzj,桂林市民政局·殡葬服务机构登记备案公示,https://mzj.guilin.gov.cn/tzgg/t27579304.shtml,官方名录,成功,26,1,26/26,26/26,26/26,0/26,26/26,机构名称/类别/地址/电话/备注,含公益性公墓,data/gl_mzj.csv
+gz_mzt,贵州省民政厅·遵义殡葬服务机构电话,https://mzt.guizhou.gov.cn/xwzx/sxxx/202611/t20261109_91085417.html,官方名录,成功,38,1,38/38,0/38,0/38,0/38,0/38,殡仪馆/公墓名称,正文抽取，电话未与名称配对,data/gz_mzt.csv
+hlj_mzt,黑龙江省民政厅·殡葬服务机构基本信息,https://mzt.hlj.gov.cn/mzt/c103774/202605/c00_31941968.shtml,官方名录,成功,91,1,91/91,13/91,88/91,0/91,91/91,公墓名称/所属市/服务辖区/电话/地址,官方表格,data/hlj_mzt.csv
+hn_mzt,湖南省民政厅·殡葬领域项目公示,https://mzt.hunan.gov.cn/xxgk/tzgg/202606/t20260618_34007482.html,官方公示,成功,28,1,28/28,0/28,0/28,0/28,0/28,拟支持殡仪馆/公墓/骨灰堂名称,正文抽取，非结构化表格,data/hn_mzt.csv
+hukou,湖口县·殡葬服务机构收费集中公示,https://www.hukou.gov.cn/mzj/tzgg/202609/t20260928_7336293.html,官方价格公示,成功,22,1,22/22,0/22,0/22,22/22,22/22,服务项目/收费标准/计费单位/收费依据,县级收费清单,data/hukou.csv
+ixuanmu,万古千秋选墓网·殡葬企业与墓园,https://www.ixuanmu.com/corp.shtml,公墓陵园平台,成功,99,2,99/99,0/99,0/99,0/99,0/99,企业/墓园名称/详情页,企业页 + 墓园页,data/ixuanmu.csv
+jinan_mzj,济南市民政局·全市殡仪服务机构,https://jnmz.jinan.gov.cn/col127046/art/2025/art_127046_4789278.html,官方名录,成功,21,1,21/21,21/21,21/21,0/21,0/21,殡仪馆/经营性公墓名称/地址/电话,两张表合并,data/jinan_mzj.csv
+jnmudi,济南墓地网·陵园名录,https://www.jnmudi.com/admins.php/lingyuan/index.html,区域陵园平台,成功,31,1,31/31,31/31,0/31,21/31,0/31,陵园名称/起价/地址,22 家济南及周边陵园,data/jnmudi.csv
+liaocheng_mzj,聊城市民政局·殡仪馆基本信息,http://smzj.liaocheng.gov.cn/channel_6809f7cb261ee442241df4c9/doc_682be7284dc6b7878affad34.html,官方名录,成功,8,1,8/8,8/8,8/8,0/8,8/8,殡仪馆名称/地址/电话,季度更新,data/liaocheng_mzj.csv
+sc_mzt,四川省民政厅·各市州名单索引,https://mzt.sc.gov.cn/scmzt/gsgg/2026/7/3/9f9593c336bc4093977aa7833dc3ce6f.shtml,官方索引,成功,18,1,18/18,0/18,0/18,0/18,0/18,市州名称/下级公示链接,索引页，未逐市展开,data/sc_mzt.csv
+suzhou_mzj,苏州市民政局·殡仪服务点与经营性公墓,https://minzhengju.suzhou.gov.cn/mzj/byggm/nav_tt.shtml,官方名录,成功,42,1,42/42,42/42,42/42,0/42,0/42,殡仪馆/公墓名称/区域/地址/电话,两张表合并,data/suzhou_mzj.csv
+yn_mzt,云南省民政厅·经营性公墓联系方式及地址,https://ynmz.yn.gov.cn/zwgk/fdzdgknr/shsw/202312/t20231211_3819055.html,官方名录,成功,85,1,85/85,85/85,85/85,0/85,85/85,公墓名称/地址/电话,2023 年发布,data/yn_mzt.csv
+yzgmw,殡仪用品网·服务机构,https://www.yzgmw.com/products,区域殡葬平台,成功,11,1,11/11,0/11,0/11,0/11,0/11,重庆区域陵园/公墓名称,条目少,data/yzgmw.csv
+zangli,安礼通·殡葬政策与殡仪馆资讯,https://www.zangli.com/category-7.html,殡葬信息平台,成功,115,3,115/115,0/115,0/115,0/115,0/115,政策/殡仪馆/招投标文章标题与链接,资讯类，非机构名录,data/zangli.csv
+zgbznet,中国殡葬网（民政部）,https://www.zgbznet.com.cn/fwdt.dhtml,官方机构平台,成功(全量),7857,158,7857/7857,7857/7857,7857/7857,0/7857,7857/7857,机构名称/类型/省市区/地址/电话/安葬方式/经纬度/详情页,已放开2000条上限：158页全量抓满7857条，零丢失零重复，32省全覆盖（dept_id/source_url唯一=7857）。见报告§6.1/§27,data/zgbznet_full.csv
+zj_mzt,浙江省民政厅·全省殡仪馆一览表,https://mzt.zj.gov.cn/art/2023/9/6/art_1632782_58933932.html,官方名录,成功,73,1,73/73,73/73,73/73,0/73,73/73,殡仪馆名称/地区/24 小时电话/地址,2023 年发布,data/zj_mzt.csv
+zjg_mzj,张家港市民政局·殡葬服务机构名录,https://www.zjg.gov.cn/zjgszwz/fgw01kpcpuegmqtmtdktkg/202507/69e6a6613e004e73a98e235fe540ee9a.shtml,官方名录,成功,39,1,39/39,0/39,0/39,0/39,39/39,机构名称/区镇/类别/性质/备注,县级名录,data/zjg_mzj.csv
+gx_mzt,广西民政厅·节地生态安葬公告,https://mzt.gxzf.gov.cn/gg/t19671528.shtml,,失败,0,,,,,,,,HTTP 502（源站网关错误，重试仍失败）,
+yn_bmfw,云南省民政厅·殡葬便民服务,https://ynmz.yn.gov.cn/bmfw,,失败,0,,,,,,,,跳转后仅返回 338 字节壳页，内容由 JS 渲染,
+xjbt,新疆兵团三师·殡仪基本服务收费标准,https://xjbtnss.gov.cn/ztzl/zfgs/bm/mzj/mzjzhgs/202602/t20260205_64954.html,,失败,0,,,,,,,,HTTP 403 拒绝非浏览器请求,
+cnbzfw,中殡网·找厂家/找产品,https://www.cnbzfw.com/company/?type=list,,失败,0,,,,,,,,企业与产品列表由 JS 异步渲染，静态 HTML 无条目；未逆向接口,
+sq11467,顺企网·殡葬用品加工黄页,https://b2b.11467.com/search/-6ba1846c752854c1203b52a05de5.htm,,失败,0,,,,,,,,本机代理隧道对该域持续超时/502，无法稳定访问,
+lingyuan024,024 陵园网,https://www.024lingyuan.com/,,失败,0,,,,,,,,首页返回 404（仅 9 字节）,
+chinab2b,中国供应商,https://cn.china.cn/,,失败,0,,,,,,,,站内搜索页 404，未找到可用殡葬分类入口,
